@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: Inter, Poppins, ui-sans-serif, system-ui, sans-serif;
+    background: #f8fafc;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-slate-200/80 bg-white/90 shadow-panel backdrop-blur-xl dark:border-solar-border dark:bg-solar-card/90;
+  }
+
+  .metric-card {
+    @apply rounded-[8px] border border-slate-200/80 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-panel dark:border-solar-border dark:bg-solar-card;
+  }
+
+  .icon-button {
+    @apply grid h-10 w-10 place-items-center rounded-[8px] border border-slate-200 bg-white text-slate-600 transition hover:border-solar-green hover:text-solar-green dark:border-solar-border dark:bg-slate-900/70 dark:text-slate-300;
+  }
+}
+
+@layer utilities {
+  .solar-grid {
+    background-image:
+      linear-gradient(rgba(34, 197, 94, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .pulse-ring::before,
+  .pulse-ring::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+
+  .pulse-ring::after {
+    animation-delay: 1.1s;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background-size: 220% 100%;
+    animation: shimmer 1.6s infinite;
+  }
+
+  .scroll-soft {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  }
+
+  .scroll-soft::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scroll-soft::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 999px;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.34);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
