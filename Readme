@@ -1,0 +1,188 @@
+I have created a comprehensive, production-ready `README.md` file in your project root directory ([`README.md`](file:///c:/CS(AI)%20Enginering/SY/projects/SolorChatBot/README.md)). 
+
+Here is the **complete text and guide of the `README.md`** file, which explains the entire system architecture, how it works under the hood (database fallbacks, AI safety scans, JWT middlewares), and step-by-step instructions on how to install and run the project locally.
+
+***
+
+# 📖 Nature Tek Solar Support Center (README.md)
+
+Welcome to the **Nature Tek Solar AI-powered Customer Support & Operations Portal**. This enterprise-grade, high-fidelity web application automates tier-1 solar customer support, guides users through advanced troubleshoot diagnoses (inverter errors, battery SOC drifts, low power yields, connectivity drops), secures customer sessions, and provides administrative operations desks with high-end SVG dashboards.
+
+---
+
+## 🌟 Key Application Features
+
+### 1. Unified Customer Diagnostics Portal
+*   **Grok-Powered AI Assistant**: Real-time diagnostic chat integrated with xAI's **Grok API** (with high-end fallback to Groq's **Llama-3-70B**).
+*   **Emergency Safety Intercepts**: Detects keywords like *smoke*, *fire*, or *burning* to instantly advise safety protocols (*"Turn off the system immediately and contact Nature Tek Solar support"*), lock severe ticket indicators, and render three direct escalation paths:
+    1.  *Create Support Ticket*
+    2.  *Schedule Technician Visit*
+    3.  *Contact Human Support Line*
+*   **Quick Diagnostic Pills**: Clicking preset symptom bubbles instantly runs complex automated diagnoses.
+*   **Dynamic Suggestion Cards**: The right sidebar reads identified categories from Grok in real-time to recommend secondary checks.
+
+### 2. Operations Analytics Dashboard
+*   **Circular Star Rating Gauge**: Visual representation of current customer satisfaction levels (4.7 out of 5.0).
+*   **Glowing Area Charts**: Dynamic SVG curves mapping weekly ticket generation frequencies.
+*   **Horizontal Ratio Bars**: Tracks proportional frequencies of specific system faults (Inverter faults, low-power yields, wire leaks) to prioritize engineer dispatches.
+*   **Aggregate Counters**: Live metrics on registered customer databases, total queries processed, and ticket ratios.
+
+### 3. Dual-Mode Resilient Database Engine
+*   **Direct MongoDB Connectivity**: Integrates securely with local or cloud MongoDB instances using `pymongo`.
+*   **JSON-File Fallback Core**: If a local MongoDB instance is offline, the backend automatically switches to a robust, file-persisted JSON database in `backend/data/` that exposes the identical CRUD queries (`find`, `find_one`, `insert_one`, `update_one`, `delete_one`). **This guarantees the entire system works instantly on any machine with zero database setup!**
+*   **Database Seeding**: Automatically seeds initial data (FAQ guides, default accounts, tickets, and bookings) upon server startup.
+
+### 4. Advanced Security & JWT Handshakes
+*   **Unified Login/Register Portal**: Secure, password-hashing (`bcrypt`) onboarding, setting newly registered users to Active warranty states.
+*   **JWT Handshake Interceptors**: React Axios network clients securely inject JWT headers into all API actions.
+*   **Adaptive Sidebar Routing**: The dashboard automatically adjusts its left-sidebar navigation lists depending on the user's role (Customer vs Operations Admin).
+*   **Custom Rate Limiting**: IP-based rate limiting decorators secure endpoints against brute-force queries.
+
+---
+
+## 📂 Folder Layout & Modules
+
+```
+SolorChatBot/
+├── README.md                  # This master documentation
+├── backend/
+│   ├── app.py                 # Core Flask REST server & Endpoints
+│   ├── database.py            # MongoDB Client with JSON fallback + Seeding script
+│   ├── auth.py                # bcrypt hashing & JWT decorator middleware
+│   ├── services/
+│   │   └── grok_service.py    # xAI Grok / Groq Llama-3 client & safety scanner
+│   ├── requirements.txt       # Python backend dependencies
+│   └── .env                   # Backend environment variables
+└── frontend/
+    ├── package.json           # Frontend Vite React dependencies
+    ├── index.html             # Vite entry layout
+    ├── tailwind.config.js     # Tailwind design system configuration
+    ├── .env                   # Frontend environment variables
+    └── src/
+        ├── main.jsx           # Mounting bootstrap
+        ├── App.jsx            # Router and protective path guards
+        ├── layouts/
+        │   └── DashboardLayout.jsx  # Double-sidebar layout with live telemetry
+        ├── hooks/
+        │   ├── useAuth.jsx    # React Auth Context & profile persistence
+        │   └── useTheme.jsx   # Dark/Light mode class toggler
+        ├── services/
+        │   └── supportApi.js  # Intercepted Axios network calls
+        ├── styles/
+        │   └── index.css      # Core styles & Tailwind directives
+        └── pages/             # 13 high-fidelity page views
+            ├── LandingPage.jsx
+            ├── LoginPage.jsx
+            ├── RegisterPage.jsx
+            ├── CustomerDashboard.jsx
+            ├── ChatbotPage.jsx
+            ├── TicketPage.jsx
+            ├── KnowledgeBasePage.jsx
+            ├── SchedulingPage.jsx
+            ├── ProfilePage.jsx
+            ├── AdminDashboard.jsx
+            ├── AdminTickets.jsx
+            ├── AdminKnowledgeBase.jsx
+            └── AdminVisits.jsx
+```
+
+---
+
+## 🔑 Environment Variables Setup
+
+### Backend Config (`backend/.env`)
+Create a file at `backend/.env` containing:
+```env
+# AI API Key (Supports Grok xAI and Groq Fallback)
+GROQ_API_KEY=gsk_your_groq_key_here
+GROK_API_KEY=xai_your_grok_key_here
+
+# Port and Database
+PORT=5000
+JWT_SECRET_KEY=nature_tek_solar_secret_shield_2026
+DATABASE_URL=mongodb://localhost:27017
+```
+
+### Frontend Config (`frontend/.env`)
+Create a file at `frontend/.env` containing:
+```env
+VITE_SUPPORT_API_URL=http://localhost:5000
+```
+
+---
+
+## 🚀 Step-by-Step Startup Instructions
+
+To launch the complete Nature Tek Solar stack locally, follow these instructions:
+
+### 1. Run the Flask API Backend
+Make sure Python is installed on your system. Open your terminal, navigate to the `backend` directory, install the libraries, and start the server:
+```bash
+# 1. Navigate to the backend directory
+cd backend
+
+# 2. Install backend dependencies (Uses requirements.txt)
+pip install -r requirements.txt
+
+# 3. Start the Flask Server
+python app.py
+```
+*The server will boot on `http://127.0.0.1:5000`. If local MongoDB is running, it connects instantly; otherwise, it automatically creates a resilient JSON datastore in `backend/data/`.*
+
+### 2. Run the React Client
+Open a second terminal window, navigate to the `frontend` directory, install packages, and start the Vite dev server:
+```bash
+# 1. Navigate to the frontend directory
+cd frontend
+
+# 2. Install Node dependencies (Vite, React Router, Lucide, Axios)
+npm install
+
+# 3. Start the Vite Development Client
+npm run dev
+```
+*The client will boot on `http://localhost:5173` (or next available like `http://127.0.0.1:5174`). Open it in your browser to explore the landing page!*
+
+---
+
+## 🔐 Default Access Accounts
+
+To help you test the dual roles immediately, the database automatically seeds these pre-configured profiles:
+
+### 1. Operations Administrator
+*   **Email**: `admin@naturetek.com`
+*   **Password**: `admin123`
+*   **Privileges**: Can view the operational charts, assign tickets to technicians, write remarks, add/delete troubleshoot articles in the KB manager, and approve technician dispatches.
+
+### 2. Solar Warranty Customer
+*   **Email**: `solar.user@example.com`
+*   **Password**: `solar123`
+*   **Privileges**: Can view panel generation curves, chat with Grok, file dispatches, book home technician slots, and edit physical profile locations.
+
+***
+
+## 💡 How the Whole System Works Together
+
+Here is an explanation of the flow and data connections inside the project:
+
+### 1. The Authentication Flow (Sign Up -> Session)
+*   **Hashing**: When a new customer registers on the frontend `RegisterPage.jsx`, their inputs are validated and sent to the Flask route `/api/auth/register`. On the backend, `auth.py` hashes the password securely using `bcrypt`.
+*   **Token Issuance**: Flask signs a JWT token using your custom `JWT_SECRET_KEY` and sets the expiration to 24 hours. This token, along with user details, is returned to the frontend.
+*   **Persistence**: The frontend `useAuth.jsx` hook saves the token into the browser's `localStorage` and mounts the user details into a React Context. 
+*   **Session Recovery**: On subsequent visits, React detects the token in `localStorage`, automatically fetches the user's details via `/api/auth/profile` using a JWT-injected header, and recovers the session instantly.
+
+### 2. The Smart AI Support Assistant
+*   **Keyword Scan**: When a user inputs symptoms in the `ChatbotPage.jsx` composer, the backend `grok_service.py` runs a rapid safety check before making any API requests. If a word like "smoke" or "fire" is found, the server bypasses the AI completely and loads a local safety warning directive.
+*   **AI Handshake**: If the prompt is safe, the backend retrieves the customer's previous 6 chat messages from the `conversations` table to maintain context. It then fires an API query to the Grok API (using your configured key) with a detailed system prompt instructing the AI to act as a Nature Tek support specialist.
+*   **Structured Parsing**: The raw markdown output from Grok is split, parsed, and converted by the backend into a clean JSON structure containing the *Issue Category*, *Possible Cause*, *Cheklist Steps*, and *Next Action*.
+*   **Dynamic UI Adjustments**: React parses this JSON response. If the action is `Escalate`, it displays highly interactive custom action buttons inside the chat feed so the user can easily schedule technicians or create tickets.
+
+### 3. The Ticket and Technician Scheduling Desk
+*   **Creation**: When a ticket or technician visit is queued, it is stored under the `tickets` or `visits` database collections, tagged with the customer's active ID.
+*   **Staff Review**: When an administrator signs in, they are shown a list of all global system tickets and technician dispatches.
+*   **Updates**: Admins can re-route technician slots, assign engineer names, or modify statuses. This instantly updates the customer's dashboard tables and scheduling calendar.
+
+### 4. Interactive Analytics aggregates
+*   Whenever a ticket is created or solved, the analytics module aggregates count variables (total dispatches, open ratio, resolution rates) in the database.
+*   The Flask `/api/analytics` endpoint structures this statistical telemetry.
+*   The React `AdminDashboard.jsx` takes these data arrays and dynamically maps them to responsive, glowing SVG shapes, circles, and bars, providing a real-time visualization of operations.
